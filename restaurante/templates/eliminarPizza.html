@@ -3,4 +3,51 @@
 {% block title %}Eliminar pizza - Mamma Mia{% endblock %}
 
 {% block content %}
+
+    <div id="vista_pizzas">
+
+        <h1>Gestor para eliminar pizzas</h1>
+        <form action="" method="POST">
+            <table>
+
+            
+                {% csrf_token %}
+                <th>Nombre pizza</th>
+                <th>Precio</th>
+                <th>¿Eliminar?</th>
+                {%for pizza in pizzas%}
+                <tr>
+                    
+                    <td>{{pizza.titulo}}</td>
+                    <td>{{pizza.precio}}</td>
+                    <td><input type="checkbox" class="pizzaEliminar" name="pizzasEliminar" value="{{pizza.id}}"></td>
+                    
+                </tr>
+                {%endfor%}
+            </table>
+            <input type="submit" value="Eliminar" id="eliminar">
+        </form>
+        
+                    
+    </div>
+
+    <script>
+
+        let seleccionados = [];
+        let boton = document.getElementById("eliminar");
+        addEventListener(boton, procesarEliminado);
+
+        procesarEliminado(evento){
+            document.querySelectorAll(".pizzaEliminar").forEach(checkbox => {
+                if (checkbox.checked) {
+                    seleccionados.push(checkbox.value);
+                }
+            });
+        }
+
+
+
+    </script>
+
+
 {% endblock %}

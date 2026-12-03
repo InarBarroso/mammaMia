@@ -224,7 +224,15 @@ def stock_ingredientes(request):
 def eliminar_pizza(request):
     if 'usuario_id' not in request.session:
         return redirect('login')
-    return render(request, "eliminarPizza.html")
+
+    if request.method == 'POST':
+        pizzas_seleccionadas = request.POST.getlist('pizzasEliminar')
+        Pizza.objects.filter(id__in=pizzas_seleccionadas).delete()
+
+    pizzas = Pizza.objects.all()
+    context = {'pizzas': pizzas}
+        
+    return render(request, "eliminarPizza.html", context)
 
 def logout_view(request):
     request.session.flush()
