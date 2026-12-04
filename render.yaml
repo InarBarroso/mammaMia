@@ -1,0 +1,21 @@
+# Blueprint de Render: describe el servicio web para crearlo desde el repositorio.
+# Render > New > Blueprint > elegir este repositorio. Ver DESPLIEGUE.md.
+services:
+  - type: web
+    name: mammamia
+    runtime: python
+    plan: free
+    region: frankfurt
+    # Instala dependencias, reúne los estáticos y aplica migraciones pendientes.
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
+    # Servidor WSGI de producción (runserver es solo para desarrollo).
+    startCommand: gunicorn mammaMia.wsgi:application
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      # Render genera una clave aleatoria nueva; no se escribe en ningún fichero.
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Se rellena en el panel al crear el servicio: tu dominio, p. ej. mammamiadeusto.es,www.mammamiadeusto.es
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false

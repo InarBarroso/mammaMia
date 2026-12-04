@@ -10,22 +10,56 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Variables de entorno (ver DESPLIEGUE.md):
+# - en local se leen del fichero .env (copia de .env.example, NO se sube a git)
+# - en Render se definen en el panel del servicio (pestaña Environment)
+load_dotenv(BASE_DIR / '.env')
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
+# Checklist de despliegue: https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-2zvr=z2za-u1=#ll3ie@3fn)ujnasn+^fgaffc-#=_)i(=k&e$'
+# DEBUG solo se activa si la variable vale exactamente "True" (en Render vale "False").
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# La clave antigua estaba escrita aquí y está en el historial de GitHub,
+# así que en producción se usa una nueva que solo existe en Render.
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        'Falta la variable de entorno DJANGO_SECRET_KEY. '
+        'En local: copia .env.example como .env (ver DESPLIEGUE.md).'
+    )
 
-ALLOWED_HOSTS = []
+# Dominios desde los que se puede acceder, separados por comas.
+# Ej. en Render: DJANGO_ALLOWED_HOSTS=mammamiadeusto.es,www.mammamiadeusto.es
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    if host.strip()
+]
+# Render pone aquí el nombre xxx.onrender.com del servicio.
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+# Formularios POST (login, comprar, stock, añadir pizza) enviados por HTTPS.
+CSRF_TRUSTED_ORIGINS = [
+    f'https://{host}' for host in ALLOWED_HOSTS if host not in ('localhost', '127.0.0.1')
+]
+
+# Render recibe el HTTPS y reenvía la petición a Django por HTTP con esta cabecera.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# Las cookies de sesión y CSRF solo viajan por HTTPS en producción.
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # Application definition
@@ -42,6 +76,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # WhiteNoise sirve los ficheros de static/ (CSS, imágenes fijas) con DEBUG=False.
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -116,6 +152,18 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+# Carpeta donde "python manage.py collectstatic" reúne todos los estáticos
+# (los de restaurante y los del admin) para servirlos en producción.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
 
 
 # Media files (ficheros subidos: las fotos de los ImageField de pizzas y masas)
@@ -127,8 +175,11 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# La aplicación no envía correos. En local se muestran por consola; en producción
+# no se configura correo (el backend de consola no es válido en producción).
+if DEBUG:
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        },
+    }

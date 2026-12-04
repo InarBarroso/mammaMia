@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Variables de entorno con secretos (se usa .env.example como plantilla)
+.env
+
+# Salida de "python manage.py collectstatic"
+staticfiles/
+
+# Editores
+.vscode/
+.idea/
