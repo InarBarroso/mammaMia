@@ -10,6 +10,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="{% static 'css/index.css' %}">
         {% block extra_css %}{% endblock %}
+        
     </head>
 
     <body>
@@ -47,5 +48,7 @@
                 <iframe src="https://maps.google.com/maps?q=Calle+Ledesma+10+48001+Bilbao&amp;z=16&amp;output=embed" title="Mapa de Mamma Mia" loading="lazy"></iframe>
             </div>
         </footer>
+
+        {% block extra_js %}{% endblock %}
     </body>
 </html>
