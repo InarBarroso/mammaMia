@@ -1,10 +1,26 @@
-// Codigo referente al formulario de eliminar pizzas
+//bloqueo de inicio de sesion si no es @gmail.com
+
+function correoHandler(event) {
+    let usuario = document.getElementById("id_usuario").value;
+
+    if (!usuario.endsWith("@gmail.com")) {
+        alert("El correo debe terminar con @gmail.com");
+        event.preventDefault();
+    }
+}
+
+let formLogin = document.getElementById("form_login");
+if (formLogin != null) {
+    formLogin.addEventListener("submit", correoHandler);
+}
+
+//codigo referente al formulario de eliminar pizzas
 
 var deleteHandler = function(event){
         let minimoChecked;
         minimoChecked = false;
         let casillas = document.getElementsByClassName("pizzaEliminar");
-        for(casilla of casillas){
+        for(let casilla of casillas){
             if(casilla.checked){
                 minimoChecked = true;
             }
@@ -23,4 +39,6 @@ var deleteHandler = function(event){
     
 
 var formEliminar = document.getElementById("formEliminarPizza");
-formEliminar.addEventListener("submit", deleteHandler);
+if (formEliminar != null) {
+    formEliminar.addEventListener("submit", deleteHandler);
+}
