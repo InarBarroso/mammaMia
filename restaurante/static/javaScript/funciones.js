@@ -168,3 +168,24 @@ if (formFiltro != null) {
         obtenerPizzas();
     });
 }
+
+//codigo del carrusel de las pizzas mas vendidas (pagina de inicio)
+const imagenCarrusel = document.getElementById("imagenCarrusel");
+const tituloCarrusel = document.getElementById("tituloCarrusel");
+const descripcionCarrusel = document.getElementById("descripcionCarrusel");
+const enlaceCarrusel = document.getElementById("enlaceCarrusel");
+const miniaturas = document.querySelectorAll(".miniatura");
+miniaturas.forEach((miniatura) => {
+    miniatura.addEventListener("click", (event) => {
+        imagenCarrusel.src = event.currentTarget.src;
+        imagenCarrusel.alt = event.currentTarget.alt;
+        tituloCarrusel.textContent = event.currentTarget.dataset.titulo;
+        descripcionCarrusel.textContent = event.currentTarget.dataset.descripcion;
+        enlaceCarrusel.href = event.currentTarget.dataset.enlace;
+
+        miniaturas.forEach((otra) => {
+            otra.classList.remove("seleccionada");
+        });
+        event.currentTarget.classList.add("seleccionada");
+    });
+});

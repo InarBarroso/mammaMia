@@ -257,8 +257,7 @@ section p{
     background-color: #962323;
 }
 
-/* tarjetas: el texto ocupa todo el alto y el botón queda centrado abajo,
-   así los botones de todas las tarjetas quedan alineados */
+/* tarjetas: el texto ocupa todo el alto y el botón queda centrado abajo, así los botones de todas las tarjetas quedan alineados */
 #vista_pizzas section {
     display: flex;
     flex-direction: column;
@@ -286,7 +285,6 @@ section img {
     object-fit: contain;
 }
 
-/*filtro por ingredientes de allPizza.html*/
 #filtro_ingredientes {
     width: 80%;
     margin: 0 auto 40px auto;
@@ -296,21 +294,19 @@ section img {
     border-radius: 12px;
     padding: 0 20px;
 }
-/* el título del desplegable: se puede pulsar en toda la franja */
 #filtro_ingredientes summary {
     font-size: 1.2rem;
     font-weight: 600;
     padding: 16px 0;
     cursor: pointer;
-    list-style: none; /* quitamos el triángulo por defecto del navegador... */
+    list-style: none;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 #filtro_ingredientes summary::-webkit-details-marker {
-    display: none; /* ...también en Safari */
+    display: none;
 }
-/* ...y ponemos una flecha propia a la derecha que gira al abrir */
 #filtro_ingredientes summary::after {
     content: "▾";
     margin-left: auto;
@@ -376,4 +372,39 @@ section img {
     gap: 10px 12px;
     font-size: 0.9rem;
 }
+}
+/*carrusel de las mas vendidas*/
+.carousel {
+    width: 380px;
+    max-width: 100%;
+}
+.miniaturas {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+.miniatura {
+    width: 30%;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.seleccionada {
+    border: 3px solid #B82E2E;
+}
+@media only screen and (min-width:701px){
+    .carousel {
+        width: 650px;
+    }
+    #vista_pizzas .carousel section {
+        max-width: none;
+    }
+    #vista_pizzas .carousel section img {
+        height: 360px;
+    }
+    .miniatura {
+        height: 110px;
+    }
 }
