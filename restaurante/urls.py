@@ -1,6 +1,6 @@
 from django.urls import path
 from .views import home, filtrarpizza, allpizzas, allmasas, filtrarmasa, addpizza, login_view, panel_admin, logout_view, eliminar_pizza
-from .views import stock_ingredientes
+from .views import stock_ingredientes, pizzas_json
 
 urlpatterns = [
     path('', home, name='home'),
@@ -8,6 +8,8 @@ urlpatterns = [
     # el formulario de "Comprar" del detalle también envía aquí sus datos (POST)
     path('pizza/<int:idPizza>', filtrarpizza, name='filtrarpizza'),
     path('all_pizza', allpizzas, name='all_pizza'),
+    # AJAX: devuelve en JSON las pizzas filtradas por ingredientes (lo usa funciones.js)
+    path('api/pizzas', pizzas_json, name='pizzas_json'),
     path('all_masas', allmasas, name='all_masas'),
     path('masa/<int:idMasa>', filtrarmasa, name='filtrarmasa'),
     path('addpizza', addpizza, name='addPizza'),

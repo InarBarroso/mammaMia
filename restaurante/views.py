@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.http import HttpResponse
+from django.urls import reverse
+from django.http import HttpResponse, JsonResponse
 from .models import Pizza, TipoMasa, Ingrediente, User
 from .forms import LoginForm
 from .forms import addPizzaForm
@@ -99,13 +100,16 @@ def filtrarpizza(request, idPizza):
     }
     return render(request, 'detalle_pizza.html', contexto)
 
-def allpizzas(request):
-    pizzas = Pizza.objects.all()
-
+def ingredientes_marcados(request):
+    # ids de los ingredientes marcados en los checkbox (?ingrediente=1&ingrediente=4...)
     seleccionados = []
     for valor in request.GET.getlist('ingrediente'):
         if valor.isdecimal() and int(valor) not in seleccionados:
             seleccionados.append(int(valor))
+    return seleccionados
+
+def pizzas_filtradas(seleccionados):
+    pizzas = Pizza.objects.all()
 
     #por cada ingrediente marcado nos quedamos solo con las pizzas que lo llevan, así que al final quedan las pizzas que llevan TODOS los ingredientes marcados
     for id_ingrediente in seleccionados:
@@ -116,13 +120,31 @@ def allpizzas(request):
     for pizza in pizzas:
         if not ingredientes_sin_stock(pizza, 1):
             disponibles.append(pizza)
+    return disponibles
 
+def allpizzas(request):
+    seleccionados = ingredientes_marcados(request)
     context = {
-        'pizzas': disponibles,
+        'pizzas': pizzas_filtradas(seleccionados),
         'ingredientes': Ingrediente.objects.all(), #para pintar los checkbox
         'seleccionados': seleccionados, #para dejar marcados los que se han elegido
     }
     return render(request, "allPizza.html", context)
+
+def pizzas_json(request):
+    # AJAX --> la misma búsqueda que allpizzas, pero en vez de una página HTML
+    # devuelve los datos en JSON para que el JavaScript (fetch) pinte las pizzas sin recargar
+    seleccionados = ingredientes_marcados(request)
+    lista = []
+    for pizza in pizzas_filtradas(seleccionados):
+        lista.append({
+            'id': pizza.id,
+            'titulo': pizza.titulo,
+            'descripcion': pizza.descripcion,
+            'foto': pizza.foto.url if pizza.foto else '',
+            'url': reverse('filtrarpizza', args=[pizza.id]),
+        })
+    return JsonResponse({'pizzas': lista, 'num_marcados': len(seleccionados)})
 
 def allmasas(request):
     masas = TipoMasa.objects.all()

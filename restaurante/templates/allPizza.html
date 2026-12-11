@@ -19,12 +19,13 @@
                     <h2>Nuestra propuesta</h2>
                 </div>
 
-                <form action="{% url 'all_pizza' %}" method="get" id="filtro_ingredientes">
+                <!-- data-api: URL a la que funciones.js hace el fetch (AJAX). Sin JavaScript el formulario sigue funcionando como antes -->
+                <form action="{% url 'all_pizza' %}" method="get" id="filtro_ingredientes" data-api="{% url 'pizzas_json' %}">
                     <!-- details/summary: desplegable nativo de HTML, se abre y cierra al pulsar el título sin necesidad de JavaScript -->
                     <details>
                         <summary>
                             Filtrar por ingredientes
-                            {% if seleccionados %}<span class="num_marcados">({{ seleccionados|length }} marcado{{ seleccionados|length|pluralize }})</span>{% endif %}
+                            <span class="num_marcados" id="num_marcados">{% if seleccionados %}({{ seleccionados|length }} marcado{{ seleccionados|length|pluralize }}){% endif %}</span>
                         </summary>
                         <div id="lista_ingredientes">
                             {% for ingrediente in ingredientes %}
@@ -36,13 +37,16 @@
                         </div>
                         <div id="botones_filtro">
                             <input type="submit" value="Filtrar" class="boton">
-                            {% if seleccionados %}
-                            <a href="{% url 'all_pizza' %}">Quitar filtro</a>
-                            {% endif %}
+                            <a href="{% url 'all_pizza' %}" id="quitar_filtro"{% if not seleccionados %} style="display: none;"{% endif %}>Quitar filtro</a>
                         </div>
                     </details>
                 </form>
 
+                <!-- Para poner el mensaje de carga (como en el ejemplo del profesor) -->
+                <p id="mensaje_filtro"></p>
+
+                <!-- funciones.js sustituye el contenido de este div con las pizzas que llegan por AJAX -->
+                <div id="resultado_pizzas">
                 {% if pizzas %}
                 <div id="vista_pizzas">
 
@@ -67,9 +71,14 @@
                 <p class="sin_pizzas">Ahora mismo no hay pizzas disponibles.</p>
                 {% endif %}
                 {% endif %}
+                </div>
             </div>
 
         
         </main>
 
 {%endblock%}
+
+{% block extra_js %}
+    <script src="{% static 'javaScript/funciones.js' %}"></script>
+{% endblock %}
