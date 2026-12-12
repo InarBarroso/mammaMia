@@ -1,0 +1,20 @@
+En este documento recogemos los métodos implementados para la realización de esta entrega
+
+En lo referente a los métodos CRUD:
+    - Create: Se pueden crear nuevas pizzas, que se añadan a la BD
+    - Delete: Se pueden eliminar las pizzas de la BD
+    - Update: Se puede actualizar el stock disponible de los ingredientes, 
+              tanto por la compra de pizzas (reducción de stock) como en la compra de ingredientes (aumento de stock).
+
+
+En lo referente a JS y AJAX, hemos obtado por la implementación principal de AJAX, aunque también hemos incuido
+métodos adicionales de JS:
+
+    - AJAX: En la vista de todas la pizzas, el filtrado de los ingredientes se hace de manera dinámica, sin necesidad   
+            de recargar toda la página por la selección de filtros
+
+    - JS:
+        1. A la hora de eliminar una pizza, se comprueba que al menos hay una pizza seleccionada y si no salta un alert
+        2. A la hora del login, se comprueba que el user termine en @gmail.com
+        3. En la portada principal hay un carrusel con las pizzas más vendidas, como el ejemplo visto en clase
+        
