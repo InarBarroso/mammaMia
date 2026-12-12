@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="{% static 'css/stock.css' %}">
 {% endblock %}
 
+{% block extra_js %}
+    <script src="{% static 'javaScript/funciones.js' %}"></script>
+{% endblock %}
+
 {% block content %}
     <section id="panel">
         <h1>Stock de ingredientes</h1>
@@ -21,6 +25,8 @@
 
             <form method="post" action="{% url 'stock' %}" id="form_stock">
                 {% csrf_token %}
+                <!-- aviso de cantidades negativas: lo rellena funciones.js -->
+                <p id="aviso_stock" class="aviso_stock"></p>
                 <table class="tabla_stock">
                     <tr>
                         <th>Ingrediente</th>

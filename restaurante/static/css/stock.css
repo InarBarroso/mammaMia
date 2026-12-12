@@ -78,3 +78,20 @@
 .boton_stock:hover {
     background-color: #962323;
 }
+
+/* casillas con una cantidad incorrecta (las marca funciones.js) */
+.tabla_stock input.cantidad_incorrecta {
+    border-color: #B82E2E;
+    background-color: #FBE9E9;
+}
+
+/* aviso de cantidades negativas (lo rellena funciones.js) */
+.aviso_stock {
+    margin: 0 0 1rem;
+    color: #B82E2E;
+    font-weight: 600;
+}
+
+.aviso_stock:empty {
+    display: none;
+}

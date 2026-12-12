@@ -153,11 +153,13 @@ if (formFiltro != null) {
         casilla.addEventListener("change", obtenerPizzas);
     }
 
-    // el botón "Filtrar" ya no recarga la página
-    formFiltro.addEventListener("submit", function(event) {
-        event.preventDefault();
-        obtenerPizzas();
-    });
+    // el botón "Filtrar" ya no hace falta: las pizzas se actualizan solas al marcar un ingrediente.
+    // Lo quitamos desde JavaScript (y no en la plantilla) para que, si el navegador no tiene
+    // JavaScript, el botón siga ahí y el filtro funcione recargando la página como antes
+    let botonFiltrar = formFiltro.querySelector("input[type='submit']");
+    if (botonFiltrar != null) {
+        botonFiltrar.remove();
+    }
 
     // "Quitar filtro": desmarcamos todo y volvemos a pedir las pizzas
     document.getElementById("quitar_filtro").addEventListener("click", function(event) {
@@ -189,3 +191,66 @@ miniaturas.forEach((miniatura) => {
         event.currentTarget.classList.add("seleccionada");
     });
 });
+
+//codigo referente al formulario de stock de ingredientes: no dejar meter cantidades negativas
+
+// Comprueba una casilla de cantidad: vale si está vacía o si es un número entero de 0 en adelante
+function cantidadValida(casilla) {
+    // badInput: el navegador no entiende lo escrito (por ejemplo, solo un "-")
+    if (casilla.validity.badInput) {
+        return false;
+    }
+    if (casilla.value == "") {
+        return true; // las casillas vacías se ignoran al registrar
+    }
+    let numero = Number(casilla.value);
+    return Number.isInteger(numero) && numero >= 0;
+}
+
+// Revisa todas las casillas: marca en rojo las incorrectas y enseña u oculta el aviso.
+// Devuelve true si todas están bien
+function revisarCantidades() {
+    let casillas = document.querySelectorAll("#form_stock input[type='number']");
+    let hayErrores = false;
+    for (let casilla of casillas) {
+        if (cantidadValida(casilla)) {
+            casilla.classList.remove("cantidad_incorrecta");
+        } else {
+            casilla.classList.add("cantidad_incorrecta");
+            hayErrores = true;
+        }
+    }
+
+    let aviso = document.getElementById("aviso_stock");
+    if (hayErrores) {
+        aviso.textContent = "Las cantidades no pueden ser negativas: escribe números enteros a partir de 0.";
+    } else {
+        aviso.textContent = "";
+    }
+    return !hayErrores;
+}
+
+// No dejamos ni teclear el signo menos (ni "+", "e" o decimales, que un campo de número sí admite)
+function bloquearTeclas(event) {
+    let prohibidas = ["-", "+", "e", "E", ".", ","];
+    if (prohibidas.includes(event.key)) {
+        event.preventDefault();
+    }
+}
+
+var formStock = document.getElementById("form_stock");
+if (formStock != null) {
+    let casillasStock = formStock.querySelectorAll("input[type='number']");
+    for (let casilla of casillasStock) {
+        casilla.addEventListener("keydown", bloquearTeclas);
+        // "input": salta cada vez que cambia el valor (al escribir, al pegar o con las flechas)
+        casilla.addEventListener("input", revisarCantidades);
+    }
+
+    // por si acaso, antes de enviar se vuelve a comprobar todo
+    formStock.addEventListener("submit", function(event) {
+        if (!revisarCantidades()) {
+            event.preventDefault();
+        }
+    });
+}
