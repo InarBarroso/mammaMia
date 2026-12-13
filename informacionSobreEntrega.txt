@@ -21,3 +21,10 @@ métodos adicionales de JS:
            y si aun así hay un número negativo, la casilla se marca en rojo, sale un aviso y no se envía el formulario
         5. En la vista de todas las pizzas, se quita el botón de "Filtrar" desde JS, ya que con AJAX el filtrado es dinámico
            (si el navegador no tiene JS, el botón sigue apareciendo y el filtro funciona recargando la página)
+
+Fuentes y soporte para el desarrollo del trabajo:
+Para la realización del trabajo, principalmente nos hemos basado en todo el material disponible en ALUD, tanto en los ejemplos 
+de código como en las diapositivas. Adicionalmente hemos accedido a documentación propia de DJANGO y de Render (para todo lo 
+referente a publicar la web en internet. Finalmente también se ha usado como apoyo a la hora de desarrollar el proyecto 
+herramientas IA como Copilot, Claude y ChatGPT, con el principal objetivo de aclarar cuestiones que no teníamos de todo claras 
+y también para ayudar a corregir parte del código que desarrollábamos. 
