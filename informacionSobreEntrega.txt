@@ -17,4 +17,7 @@ métodos adicionales de JS:
         1. A la hora de eliminar una pizza, se comprueba que al menos hay una pizza seleccionada y si no salta un alert
         2. A la hora del login, se comprueba que el user termine en @gmail.com
         3. En la portada principal hay un carrusel con las pizzas más vendidas, como el ejemplo visto en clase
-        
+        4. En la página de stock de ingredientes, no se pueden introducir cantidades negativas: no deja escribir el "-",
+           y si aun así hay un número negativo, la casilla se marca en rojo, sale un aviso y no se envía el formulario
+        5. En la vista de todas las pizzas, se quita el botón de "Filtrar" desde JS, ya que con AJAX el filtrado es dinámico
+           (si el navegador no tiene JS, el botón sigue apareciendo y el filtro funciona recargando la página)
