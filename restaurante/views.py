@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
-from django.http import HttpResponse, JsonResponse
+from django.http import JsonResponse
 from .models import Pizza, TipoMasa, Ingrediente, User
 from .forms import LoginForm
 from .forms import addPizzaForm
@@ -75,7 +75,8 @@ def filtrarpizza(request, idPizza):
                 pizza.save()
 
                 # guardamos el mensaje en la sesión para enseñarlo después de redireccionar
-                total = pizza.precio * cantidad
+                # con coma, como se ven el resto de precios de la web
+                total = str(pizza.precio * cantidad).replace('.', ',')
                 request.session['mensaje_compra'] = f'¡Compra realizada! {cantidad} x {pizza.titulo}. Total: {total} €'
 
                 # redireccionamos a la misma página (GET) para que al recargar no se compre otra vez
@@ -250,6 +251,8 @@ def eliminar_pizza(request):
     if request.method == 'POST':
         pizzas_seleccionadas = request.POST.getlist('pizzasEliminar')
         Pizza.objects.filter(id__in=pizzas_seleccionadas).delete()
+        # redireccionamos (GET) para que al recargar no se vuelva a enviar el formulario
+        return redirect('eliminarPizza')
 
     pizzas = Pizza.objects.all()
     context = {'pizzas': pizzas}
@@ -264,9 +267,6 @@ def addpizza(request):
     if 'usuario_id' not in request.session:
         return redirect('login')
 
-    masas = TipoMasa.objects.all()
-    ingredientes = Ingrediente.objects.all()
-
     if request.method == 'POST':
 
         form = addPizzaForm(request.POST, request.FILES)
@@ -279,17 +279,7 @@ def addpizza(request):
         form = addPizzaForm()
 
     context = {
-        'masas': masas,
-        'ingredientes': ingredientes,
         'form': form
     }
 
     return render(request, "addPizzaAdmin.html", context)
-
-    # masas = TipoMasa.objects.all()
-    # ingredientes = Ingrediente.objects.all()
-    # context = {
-    #     'masas': masas,
-    #     'ingredientes': ingredientes
-    # }
-    # return render(request, "addPizzaAdmin.html", context)

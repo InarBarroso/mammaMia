@@ -12,73 +12,69 @@
 {% endblock %}
  
 {%block content%}
-        <main>
-            <div id="portada" class="grid">
-                <div id="portada1">
-                <h1>Mamma Mia</h1>
-                </div>
-                <div id="portada2">
-                <h2>Italia se encuentra con Euskadi</h2>
-                </div>
-            </div>
-            <div class="imagen_texto" id="about">
-                <article>
-                <h2>Nuestros Origenes</h2>
-                <p>En Mamma Mia unimos la esencia de la cocina italiana con la identidad gastronómica vasca.</p>
-                <p>Elaboramos piizas combinando técnicas italinas, producto local y sabores que forman parte de nuestra cultura. Una propuesta diferente, cuidada y llena de personalidad.</p>
-                </article>
-                <img src="{% static 'img/imagen1.jpg' %}" alt="restaurante">
-            </div>
-            <div id="bloque_pizzas">
-                <div id="tit_bloque_pizzas">
-                    <h2>Las más vendidas</h2>
-                </div>
-                <div id="vista_pizzas">
+    <div id="portada" class="grid">
+        <div id="portada1">
+        <h1>Mamma Mia</h1>
+        </div>
+        <div id="portada2">
+        <h2>Italia se encuentra con Euskadi</h2>
+        </div>
+    </div>
+    <div class="imagen_texto" id="about">
+        <article>
+        <h2>Nuestros Origenes</h2>
+        <p>En Mamma Mia unimos la esencia de la cocina italiana con la identidad gastronómica vasca.</p>
+        <p>Elaboramos piizas combinando técnicas italinas, producto local y sabores que forman parte de nuestra cultura. Una propuesta diferente, cuidada y llena de personalidad.</p>
+        </article>
+        <img src="{% static 'img/imagen1.jpg' %}" alt="restaurante">
+    </div>
+    <div id="bloque_pizzas">
+        <div id="tit_bloque_pizzas">
+            <h2>Las más vendidas</h2>
+        </div>
+        <div id="vista_pizzas">
 
-                    {% if pizzas %}
-                    <div class="carousel">
-                        <section>
-                            <img id="imagenCarrusel" src="{{ pizzas.0.foto.url }}" alt="Pizza {{ pizzas.0.titulo }}">
-                            <div>
-                            <h3 id="tituloCarrusel">{{ pizzas.0.titulo }}</h3>
-                            <p id="descripcionCarrusel">{{ pizzas.0.descripcion }}</p>
-                            <a id="enlaceCarrusel" href="{% url 'filtrarpizza' pizzas.0.id %}" class="boton">Detalles</a>
-                            </div>
-                        </section>
-                        <div class="miniaturas">
-                            {% for pizza in pizzas %}
-                            <img class="miniatura{% if forloop.first %} seleccionada{% endif %}" src="{{ pizza.foto.url }}" alt="Pizza {{ pizza.titulo }}" data-titulo="{{ pizza.titulo }}" data-descripcion="{{ pizza.descripcion }}" data-enlace="{% url 'filtrarpizza' pizza.id %}">
-                            {% endfor %}
-                        </div>
+            {% if pizzas %}
+            <div class="carousel">
+                <section>
+                    <img id="imagenCarrusel" src="{{ pizzas.0.foto.url }}" alt="Pizza {{ pizzas.0.titulo }}">
+                    <div>
+                    <h3 id="tituloCarrusel">{{ pizzas.0.titulo }}</h3>
+                    <p id="descripcionCarrusel">{{ pizzas.0.descripcion }}</p>
+                    <a id="enlaceCarrusel" href="{% url 'filtrarpizza' pizzas.0.id %}" class="boton">Detalles</a>
                     </div>
-                    {% else %}
-                    <p class="sin_pizzas">Ahora mismo no hay pizzas disponibles.</p>
-                    {% endif %}
-
+                </section>
+                <div class="miniaturas">
+                    {% for pizza in pizzas %}
+                    <img class="miniatura{% if forloop.first %} seleccionada{% endif %}" src="{{ pizza.foto.url }}" alt="Pizza {{ pizza.titulo }}" data-titulo="{{ pizza.titulo }}" data-descripcion="{{ pizza.descripcion }}" data-enlace="{% url 'filtrarpizza' pizza.id %}">
+                    {% endfor %}
                 </div>
             </div>
+            {% else %}
+            <p class="sin_pizzas">Ahora mismo no hay pizzas disponibles.</p>
+            {% endif %}
 
-            <div class="imagen_texto" id="reservas">
+        </div>
+    </div>
 
-                <img src="{% static 'img/imagen2.webp' %}" alt="restaurante2">
+    <div class="imagen_texto" id="reservas">
 
-                <article>
-                <h2>Ven a descubrir nuestra cocina</h2>
-                <ul>
-                    <li><p>Disfrutar</p></li>
-                    <li><p>Comer bien</p></li>
-                    <li><p>Buen producto</p></li>
-                </ul>
-                {% comment %}
-                <p>Reserva tu mesa</p>
-                <a href="reservas.html" id="boton_reserva">Reserva</a>
-                {% endcomment %}
+        <img src="{% static 'img/imagen2.webp' %}" alt="restaurante2">
 
-                </article>
+        <article>
+        <h2>Ven a descubrir nuestra cocina</h2>
+        <ul>
+            <li><p>Disfrutar</p></li>
+            <li><p>Comer bien</p></li>
+            <li><p>Buen producto</p></li>
+        </ul>
+        {% comment %}
+        <p>Reserva tu mesa</p>
+        <a href="reservas.html" id="boton_reserva">Reserva</a>
+        {% endcomment %}
 
-            </div>
-            
+        </article>
 
-        
-        </main>
+    </div>
+             
 {%endblock%}

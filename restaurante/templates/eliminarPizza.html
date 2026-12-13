@@ -17,12 +17,13 @@
 
         <h1>Gestor para eliminar pizzas</h1>
         <form action="" method="POST" id="formEliminarPizza">
+            {% csrf_token %}
             <table>
-
-                {% csrf_token %}
-                <th>Nombre pizza</th>
-                <th>Precio</th>
-                <th>¿Eliminar?</th>
+                <tr>
+                    <th>Nombre pizza</th>
+                    <th>Precio</th>
+                    <th>¿Eliminar?</th>
+                </tr>
                 {%for pizza in pizzas%}
                 <tr>
                     
@@ -38,24 +39,5 @@
         
                     
     </div>
-
-    <script>
-
-        // let seleccionados = [];
-        // let boton = document.getElementById("eliminar");
-        // addEventListener(boton, procesarEliminado);
-
-        // procesarEliminado(evento){
-        //     document.querySelectorAll(".pizzaEliminar").forEach(checkbox => {
-        //         if (checkbox.checked) {
-        //             seleccionados.push(checkbox.value);
-        //         }
-        //     });
-        // }
-
-
-
-    </script>
-
 
 {% endblock %}

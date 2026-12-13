@@ -23,6 +23,20 @@ class LoginForm(forms.Form):
 
 
 class addPizzaForm(forms.ModelForm):
+    # el precio lo escribimos a mano para que no deje poner un precio negativo o 0
+    precio = forms.DecimalField(
+        label='Precio',
+        max_digits=6,
+        decimal_places=2,
+        min_value=0.01,
+        widget=forms.NumberInput(attrs={'id': 'precio'}),
+        error_messages={
+            'required': 'Introduce el precio de la pizza.',
+            'invalid': 'Introduce un número.',
+            'min_value': 'El precio tiene que ser mayor que 0.',
+        },
+    )
+
     class Meta:
         model = Pizza
         fields = ['titulo', 'descripcion', 'precio', 'foto', 'tipo', 'ingredientes']
@@ -30,7 +44,6 @@ class addPizzaForm(forms.ModelForm):
         widgets = {
             'titulo': forms.TextInput(attrs={'id': 'nombre'}),
             'descripcion': forms.Textarea(attrs={'id': 'detalles'}),
-            'precio': forms.NumberInput(attrs={'id': 'precio'}),
             'tipo': forms.Select(attrs={'id': 'tipoMasa'}),
             'ingredientes': forms.CheckboxSelectMultiple(),
         }

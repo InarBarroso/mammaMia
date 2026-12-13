@@ -94,3 +94,12 @@ input[type="radio"] {
     gap: 6px;
     cursor: pointer;
 }
+
+.errorlist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: #B82E2E;
+    font-size: 0.9rem;
+    font-weight: 600;
+}

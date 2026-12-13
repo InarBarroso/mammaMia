@@ -8,74 +8,70 @@
 {% endblock %}
 
 {%block content%}
-        <main>
 
-                <div id="portada1">
-                <h1>Todas Nuestras Pizzas</h1>
-                </div>
-                
-            <div id="bloque_pizzas">
-                <div id="tit_bloque_pizzas">
-                    <h2>Nuestra propuesta</h2>
-                </div>
-
-                <!-- data-api: URL a la que funciones.js hace el fetch (AJAX). Sin JavaScript el formulario sigue funcionando como antes -->
-                <form action="{% url 'all_pizza' %}" method="get" id="filtro_ingredientes" data-api="{% url 'pizzas_json' %}">
-                    <!-- details/summary: desplegable nativo de HTML, se abre y cierra al pulsar el título sin necesidad de JavaScript -->
-                    <details>
-                        <summary>
-                            Filtrar por ingredientes
-                            <span class="num_marcados" id="num_marcados">{% if seleccionados %}({{ seleccionados|length }} marcado{{ seleccionados|length|pluralize }}){% endif %}</span>
-                        </summary>
-                        <div id="lista_ingredientes">
-                            {% for ingrediente in ingredientes %}
-                            <label>
-                                <input type="checkbox" name="ingrediente" value="{{ ingrediente.id }}"{% if ingrediente.id in seleccionados %} checked{% endif %}>
-                                {{ ingrediente.titulo }}
-                            </label>
-                            {% endfor %}
-                        </div>
-                        <div id="botones_filtro">
-                            <input type="submit" value="Filtrar" class="boton">
-                            <a href="{% url 'all_pizza' %}" id="quitar_filtro"{% if not seleccionados %} style="display: none;"{% endif %}>Quitar filtro</a>
-                        </div>
-                    </details>
-                </form>
-
-                <!-- Para poner el mensaje de carga (como en el ejemplo del profesor) -->
-                <p id="mensaje_filtro"></p>
-
-                <!-- funciones.js sustituye el contenido de este div con las pizzas que llegan por AJAX -->
-                <div id="resultado_pizzas">
-                {% if pizzas %}
-                <div id="vista_pizzas">
-
-                    {%for pizza in pizzas%}
-                    <section>
-                        {% if pizza.foto %}
-                        <img src="{{ pizza.foto.url }}" alt="Pizza {{ pizza.titulo }}">
-                        {% endif %}
-                        <div>
-                        <h3>{{pizza.titulo}}</h3>
-                        <p>{{pizza.descripcion}}</p>
-                        <a href="{% url 'filtrarpizza' pizza.id %}" class="boton">Detalles</a>
-                        </div>
-                    </section>
-                    {%endfor%}
-                    
-                </div>
-                {% else %}
-                {% if seleccionados %}
-                <p class="sin_pizzas">No hay ninguna pizza que lleve todos esos ingredientes.</p>
-                {% else %}
-                <p class="sin_pizzas">Ahora mismo no hay pizzas disponibles.</p>
-                {% endif %}
-                {% endif %}
-                </div>
-            </div>
-
+    <div id="portada1">
+    <h1>Todas Nuestras Pizzas</h1>
+    </div>
         
-        </main>
+    <div id="bloque_pizzas">
+        <div id="tit_bloque_pizzas">
+            <h2>Nuestra propuesta</h2>
+        </div>
+
+        <!-- data-api: URL a la que funciones.js hace el fetch (AJAX). Sin JavaScript el formulario sigue funcionando como antes -->
+        <form action="{% url 'all_pizza' %}" method="get" id="filtro_ingredientes" data-api="{% url 'pizzas_json' %}">
+            <!-- details/summary: desplegable nativo de HTML, se abre y cierra al pulsar el título sin necesidad de JavaScript -->
+            <details>
+                <summary>
+                    Filtrar por ingredientes
+                    <span class="num_marcados" id="num_marcados">{% if seleccionados %}({{ seleccionados|length }} marcado{{ seleccionados|length|pluralize }}){% endif %}</span>
+                </summary>
+                <div id="lista_ingredientes">
+                    {% for ingrediente in ingredientes %}
+                    <label>
+                        <input type="checkbox" name="ingrediente" value="{{ ingrediente.id }}"{% if ingrediente.id in seleccionados %} checked{% endif %}>
+                        {{ ingrediente.titulo }}
+                    </label>
+                    {% endfor %}
+                </div>
+                <div id="botones_filtro">
+                    <input type="submit" value="Filtrar" class="boton">
+                    <a href="{% url 'all_pizza' %}" id="quitar_filtro"{% if not seleccionados %} style="display: none;"{% endif %}>Quitar filtro</a>
+                </div>
+            </details>
+        </form>
+
+        <!-- Para poner el mensaje de carga (como en el ejemplo del profesor) -->
+        <p id="mensaje_filtro"></p>
+
+        <!-- funciones.js sustituye el contenido de este div con las pizzas que llegan por AJAX -->
+        <div id="resultado_pizzas">
+        {% if pizzas %}
+        <div id="vista_pizzas">
+
+            {%for pizza in pizzas%}
+            <section>
+                {% if pizza.foto %}
+                <img src="{{ pizza.foto.url }}" alt="Pizza {{ pizza.titulo }}">
+                {% endif %}
+                <div>
+                <h3>{{pizza.titulo}}</h3>
+                <p>{{pizza.descripcion}}</p>
+                <a href="{% url 'filtrarpizza' pizza.id %}" class="boton">Detalles</a>
+                </div>
+            </section>
+            {%endfor%}
+            
+        </div>
+        {% else %}
+        {% if seleccionados %}
+        <p class="sin_pizzas">No hay ninguna pizza que lleve todos esos ingredientes.</p>
+        {% else %}
+        <p class="sin_pizzas">Ahora mismo no hay pizzas disponibles.</p>
+        {% endif %}
+        {% endif %}
+        </div>
+    </div>     
 
 {%endblock%}
 

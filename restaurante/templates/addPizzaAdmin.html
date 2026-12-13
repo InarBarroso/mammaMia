@@ -17,23 +17,30 @@
                 <form action="{% url 'addPizza' %}" method="post" enctype="multipart/form-data">
                     {% csrf_token %}
 
+                    {# errores que no son de un campo concreto #}
+                    {{ form.non_field_errors }}
+
                     <fieldset>
                         <legend>Detalles de la pizza:</legend>
 
                         <label for="{{ form.titulo.id_for_label }}">Nombre:</label>
                         {{ form.titulo }}
+                        {{ form.titulo.errors }}
                         <br>
 
                         <label for="{{ form.descripcion.id_for_label }}">Detalles:</label>
                         {{ form.descripcion }}
+                        {{ form.descripcion.errors }}
                         <br>
 
                         <label for="{{ form.precio.id_for_label }}">Precio:</label>
                         {{ form.precio }}
+                        {{ form.precio.errors }}
                         <br>
 
                         <label for="{{ form.foto.id_for_label }}">Foto:</label>
                         {{ form.foto }}
+                        {{ form.foto.errors }}
                         <br>
 
                     </fieldset>
@@ -45,12 +52,14 @@
                         <br>
 
                         {{ form.tipo }}
+                        {{ form.tipo.errors }}
 
                         <br><br>
 
                         <div id="lista_ingredientes">
                             {{ form.ingredientes }}
                         </div>
+                        {{ form.ingredientes.errors }}
 
                     </fieldset>
 
@@ -58,44 +67,6 @@
                         name="Entregar" value="Añadir pizza">
 
                 </form>
-                    <!-- <form action="form.py" method="post">
-                        <fieldset>
-                            <legend>Detalles de la pizza:</legend>
-                            <label for="nombre">Nombre:</label><input type="text" id="nombre" name="nombre"><br>
-                            <label for="apellido">Detalles:</label><input type="text" id="detalles" name="apellido"><br>
-                            <label for="telefono">Precio:</label><input type="number" id="precio" name="precio"><br>
-                            
-                        </fieldset>
-                    
-                        <fieldset>
-                            <legend>Ingredientes:</legend>
-                          
-                            <label for="tipoMasa">Tipo de masas:</label><br>
-                            <select  name="tipoMasa" id="tipoMasa">
-                                    {% for masa in masas %}
-                                        <option selected value={{masa.id}}>{{ masa.titulo }}</option>
-                                    {% endfor %}    
-                            </select>
-                            <br><br>
-
-     
-                            
-                            <div id="lista_ingredientes">
-                                {% for ingrediente in ingredientes %}
-                                <label>
-                                    <input type="checkbox" name="ingrediente" value="{{ ingrediente.id }}"{% if ingrediente.id in seleccionados %} checked{% endif %}>
-                                    {{ ingrediente.titulo }}
-                                </label>
-                                {% endfor %}
-                            </div>
-                        </fieldset>
-                        <input type="submit" id="entregar" name="Entregar" value="Añadir pizza">
-                    
-                    </form> -->
                 </div>
-           
-
-        
-        
 
 {%endblock%}
