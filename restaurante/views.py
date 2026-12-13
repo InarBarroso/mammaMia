@@ -261,6 +261,8 @@ def logout_view(request):
     return redirect('home')
 
 def addpizza(request):
+    if 'usuario_id' not in request.session:
+        return redirect('login')
 
     masas = TipoMasa.objects.all()
     ingredientes = Ingrediente.objects.all()
